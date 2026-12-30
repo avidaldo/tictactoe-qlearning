@@ -15,7 +15,8 @@ from core.agents.minimax_agent import MinimaxAgent
 from core.training import play_game, evaluate_agent
 
 Q_TABLE_PATH = Path(__file__).parent / 'q_table.pkl'
-# Training runs vary: an occasional seed leaves a few weak positions, so the default run is reproducible
+# Training runs vary, and many seeds leave weak positions, this one included (see the README).
+# The seed is fixed so that every run produces the same agent
 SEED = 0
 
 

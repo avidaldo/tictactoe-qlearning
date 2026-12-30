@@ -1,8 +1,8 @@
 # Tic-Tac-Toe Q-Learning
 
 This repository applies **Q-Learning** (Reinforcement Learning) to Tic-Tac-Toe. It starts with the most
-direct implementation and improves it one step at a time, until the agent never loses against a perfect
-player.
+direct implementation and improves it one step at a time, until the agent draws every game against a
+Minimax opponent.
 
 **Prerequisites:** Python and the game itself. The companion repository
 [python-tic-tac-toe](https://github.com/avidaldo/python-tic-tac-toe) builds the game step by step (basic
@@ -41,7 +41,7 @@ tictactoe-qlearning/
 
 | Notebook | Step | What you learn |
 |----------|------|----------------|
-| `01_qlearning_basics` | **Basics** | RL loop, Q-table, Bellman equation, ε-greedy. A first agent trained against a random opponent, with the most direct training loop. |
+| `01_qlearning_basics` | **Basics** | RL loop, Q-table, Q-learning update rule, ε-greedy. A first agent trained against a random opponent, with the most direct training loop. |
 | `02_turn_based_updates` | **Getting the update right** | Instrumenting the agent shows two flaws in that loop: losses never reach the Q-table, and $s'$ is a state where the *opponent* is to move. Fix: in a two-player game, a transition ends at the agent's **next turn**. |
 | `03_minimax_training` | **A perfect opponent** | Training against Minimax teaches the agent to draw, but only in the few positions Minimax reaches. Opponent coverage matters. |
 | `04_selfplay_training` | **Self-play** | Two learners train each other: both a strong and a varied opponent. |
@@ -82,9 +82,11 @@ python3 -m standalone.train_qlearning
 python3 -m standalone.ttt_qlearning
 ```
 
-The training script uses a fixed seed, so every run produces the same agent (one that did not lose any of
-its 200 evaluation games against Minimax). Runs with other seeds usually reach the same level, but an
-occasional one keeps a few weak positions and loses some games against Minimax: this is what
+The training script uses a fixed seed, so every run produces the same agent: one that did not lose any of
+its 200 evaluation games against Minimax, but isn't perfect. Choose *Play (Human first)*,
+start at 4, then play 9 and 7: you now threaten both 1 and 8, and your next move wins.
+The evaluation misses weak positions like this one because Minimax always opens in the centre. Agents
+trained with other seeds often have weak positions too, sometimes in games that Minimax does play: this is what
 `SEED` in `standalone/train_qlearning.py` lets you explore.
 
 ### Why run as modules?

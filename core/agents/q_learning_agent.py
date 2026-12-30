@@ -153,7 +153,7 @@ class QLearningAgent(Agent):
 
     def learn(self, reward: float, next_board: dict[int, str | None] | None = None) -> None:
         """
-        Update Q-value using Q-learning formula (Bellman equation).
+        Update Q-value using the Q-learning update rule.
 
         Q(s,a) ← Q(s,a) + α[r + γ·max Q(s',a') - Q(s,a)]
 
@@ -194,7 +194,7 @@ class QLearningAgent(Agent):
             else:
                 max_future_q = 0.0
 
-        # Q-LEARNING UPDATE FORMULA (Bellman Equation)
+        # Q-LEARNING UPDATE RULE
         # Q(s,a) ← Q(s,a) + α[r + γ·max Q(s',a') - Q(s,a)]
         new_q = current_q + self.learning_rate * (
             reward + self.discount_factor * max_future_q - current_q)
